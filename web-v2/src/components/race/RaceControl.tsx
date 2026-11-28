@@ -9,6 +9,7 @@ import { DriverPortrait } from '@/components/driver/DriverPortrait';
 import { Counter, Tag } from '@/components/ui/primitives';
 
 import { CircuitMap } from './CircuitMap';
+import { RaceIntelligence } from './RaceIntelligence';
 
 function Panel({ title, right, children, className = '' }: { title: string; right?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
@@ -335,13 +336,7 @@ export function RaceControl({ initialRound = 1, initialDriver }: { initialRound?
           </div>
         </Panel>
 
-        <Panel title="Data dependencies" className="lg:col-span-12">
-          <div className="grid gap-2 p-4 md:grid-cols-3">
-            <Missing what="Lap-time predictions" need="The current model predicts finishing order only. Needs a lap-time regression target and timing data." />
-            <Missing what="Strategy & tyre analysis" need="Needs stint / compound history and a strategy model. Not shown to avoid implying unsupported analysis." />
-            <Missing what="Forecast uncertainty" need="Needs calibrated intervals (e.g. Monte Carlo simulation or quantile models) before display." />
-          </div>
-        </Panel>
+        <Panel title="Race intelligence · experimental" className="lg:col-span-12"><RaceIntelligence round={round} driverId={driverId} /></Panel>
       </div>
     </div>
   );
